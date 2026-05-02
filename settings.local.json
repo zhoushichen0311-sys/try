@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\\(Get-ChildItem -Path \"f:\\\\work\\\\codetry\" -Force\\).Count)",
+      "PowerShell(Get-ChildItem -Path \"f:\\\\work\\\\codetry\" -Force | ForEach-Object { \"$\\($_.Name\\) $\\(if\\($_.PSIsContainer\\){'[FOLDER]'} else {'[FILE]'}\\)\" })",
+      "mcp__plugin_figma_figma__get_design_context",
+      "mcp__plugin_figma_figma__get_metadata",
+      "Bash(powershell -Command \"Get-Content 'C:\\\\Users\\\\lenovo\\\\.claude\\\\projects\\\\f--work-codetry\\\\28795102-3ba8-49c4-9aa1-cd7fea409e12\\\\tool-results\\\\mcp-plugin_figma_figma-get_metadata-1777720276883.txt' | Select-Object -First 5\")",
+      "Bash(powershell -Command \"Get-Content 'C:\\\\Users\\\\lenovo\\\\.claude\\\\projects\\\\f--work-codetry\\\\28795102-3ba8-49c4-9aa1-cd7fea409e12\\\\tool-results\\\\mcp-plugin_figma_figma-get_metadata-1777720276883.txt' | Select-String -Pattern '<frame id=' | Select-Object -First 30\")",
+      "Bash(start \"\" \"f:\\\\work\\\\codetry\\\\index.html\")"
+    ]
+  }
+}

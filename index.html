@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Mnemosyne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#000;overflow-x:hidden;}
+
+/* ── VIEW ROUTER ── */
+.view{display:none;position:relative;}
+.view.active{display:block;}
+
+/* ═══════════════════════════════════════
+   PAGE 1 — SPLASH  (1280×832, black)
+═══════════════════════════════════════ */
+#view-splash{
+  width:1280px;height:832px;background:#000;
+  margin:0 auto;overflow:hidden;
+}
+.splash-logo{
+  position:absolute;left:422px;top:312px;width:439px;height:236px;overflow:hidden;
+}
+.splash-logo img{
+  position:absolute;top:-22.11%;left:0;width:100%;height:119.5%;max-width:none;
+}
+.splash-btn{
+  position:absolute;left:554px;top:570px;width:172px;height:46px;
+  background:#cb7030;border-radius:46px;
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;cursor:pointer;border:none;
+  transition:opacity .2s,transform .15s;
+}
+.splash-btn:hover{opacity:.85;transform:scale(1.03);}
+.splash-btn-circle{
+  position:absolute;left:558px;top:573px;width:40px;height:40px;
+}
+.splash-btn-circle img{width:100%;height:100%;}
+.splash-magnifier{
+  position:absolute;left:567px;top:582px;width:22px;height:22px;pointer-events:none;
+}
+.splash-magnifier img{width:100%;height:100%;}
+.splash-explore{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Inter',sans-serif;font-weight:600;
+  font-size:24px;color:#fff;
+  letter-spacing:-0.48px;white-space:nowrap;
+  padding-left:28px;
+}
+
+/* ═══════════════════════════════════════
+   PAGE 2 — HOME  (1280×2377, brown)
+═══════════════════════════════════════ */
+#view-home{
+  width:1280px;min-height:2377px;background:#3a1b07;
+  margin:0 auto;position:relative;overflow:hidden;
+}
+
+/* logo */
+.h-logo-wrap{position:absolute;left:35px;top:15px;width:136px;height:37px;overflow:hidden;}
+.h-logo-wrap img{position:absolute;top:-3px;left:-1px;width:138px;height:43px;max-width:none;}
+.h-logo-text{
+  position:absolute;left:97.5px;top:55px;transform:translateX(-50%);
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:12px;
+  color:#fff;text-align:center;white-space:nowrap;
+}
+
+/* nav pills */
+.npill{
+  position:absolute;top:27px;height:39px;
+  display:flex;align-items:center;
+  filter:drop-shadow(0 4px 2px rgba(0,0,0,.25));
+}
+.npill a,.npill button{
+  display:flex;align-items:center;justify-content:center;
+  height:22px;padding:4px 14px;
+  border:1px solid #fff;border-radius:46px;
+  background:rgba(0,0,0,0);
+  box-shadow:0 4px 4px rgba(0,0,0,.25);
+  font-family:'Orbitron',sans-serif;font-weight:400;font-size:12px;
+  color:#fff;text-decoration:none;cursor:pointer;
+  letter-spacing:-0.24px;white-space:nowrap;
+  transition:background .15s;
+}
+.npill a:hover,.npill button:hover{background:rgba(255,255,255,.12);}
+#np-design  {left:310px;}
+#np-about   {left:489px;}
+#np-works   {left:616px;top:34px;}
+#np-community{left:796px;top:34px;}
+#np-contact {left:985px;}
+#np-signup  {left:1143px;}
+
+/* hero */
+.h-hero-glass{
+  position:absolute;left:35px;top:95px;width:1207px;height:825px;
+  background:rgba(217,217,217,.5);border-radius:35px;opacity:.42;
+}
+.h-hero-photo{
+  position:absolute;left:482px;top:131px;width:737px;height:761px;
+  border-radius:35px;overflow:hidden;opacity:.8;
+}
+.h-hero-photo img{
+  position:absolute;top:0;left:-39.13%;
+  height:100%;width:178.27%;max-width:none;
+}
+.h-title{
+  position:absolute;left:39px;top:219px;width:421px;
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:52px;
+  color:#fff;text-align:right;line-height:normal;
+}
+.h-desc{
+  position:absolute;left:69px;top:400px;width:381px;
+  font-family:'Orbitron',sans-serif;font-weight:600;font-size:16px;
+  color:#fff;line-height:1.2;letter-spacing:-0.32px;
+}
+.h-cta{
+  position:absolute;left:107px;top:596px;
+  width:281px;height:59px;
+  display:flex;align-items:center;
+  background:rgba(0,0,0,.1);border:1px solid #fff;
+  border-radius:46px;box-shadow:0 4px 4px rgba(0,0,0,.25);
+  text-decoration:none;cursor:pointer;transition:background .2s;
+}
+.h-cta:hover{background:rgba(255,255,255,.1);}
+.h-cta span{
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:24px;
+  color:#fff;padding-left:26px;
+}
+.h-dots{
+  position:absolute;left:812px;top:860px;
+  display:flex;gap:7px;align-items:center;
+}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .2s;}
+.dot.active{background:#fff;width:12px;height:12px;}
+
+/* about */
+.h-about-glass{
+  position:absolute;left:38px;top:1009px;width:1207px;height:338px;
+  background:rgba(217,217,217,.5);border-radius:35px;
+}
+.h-about-lbl{
+  position:absolute;left:101.5px;top:1042px;transform:translateX(-50%);
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:12px;
+  color:#fff;white-space:nowrap;
+}
+.h-about-body{
+  position:absolute;left:65px;top:1067px;width:493px;
+  font-family:'Orbitron',sans-serif;font-size:11px;color:#fff;
+}
+.h-about-body .t1{font-weight:800;line-height:normal;}
+.h-about-body .t2{font-weight:500;line-height:normal;}
+.h-about-body .t3{font-weight:400;line-height:normal;margin-top:6px;}
+
+/* instagram section */
+.h-insta-glass{
+  position:absolute;left:38px;top:1426px;width:1207px;height:338px;
+  background:rgba(217,217,217,.5);border-radius:35px;
+}
+.h-insta-icon{
+  position:absolute;left:66px;top:1721px;width:24px;height:24px;
+}
+.h-insta-icon img{width:100%;height:100%;}
+.h-insta-logo{
+  position:absolute;left:99px;top:1728px;width:70px;height:17px;overflow:hidden;
+}
+.h-insta-logo img{
+  position:absolute;left:0;top:0;width:256px;height:73px;max-width:none;
+}
+
+/* gallery */
+.h-gallery{position:absolute;left:0;top:3390px;width:1280px;height:520px;}
+.gc{position:absolute;display:flex;align-items:center;justify-content:center;}
+.gc-inner{position:relative;width:381px;height:230px;}
+.gc-back{
+  width:100%;height:100%;backdrop-filter:blur(2px);
+  background:rgba(217,217,217,.3);border:1px solid #e7e7e7;border-radius:38px;
+}
+.gc-front{
+  position:absolute;top:32px;left:20px;width:342px;height:166px;
+  backdrop-filter:blur(2px);background:#fff;
+  border:1px solid #e7e7e7;border-radius:38px;
+}
+.gc-lbl{
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  font-family:'Orbitron',sans-serif;font-size:24px;color:#fff;white-space:nowrap;
+}
+
+/* ═══════════════════════════════════════
+   PAGE 3 — LOGIN/REGISTER  (1280×832, black)
+═══════════════════════════════════════ */
+#view-login{
+  width:1280px;height:832px;background:#000;
+  margin:0 auto;position:relative;overflow:hidden;
+}
+
+/* big logo left */
+.l-logo-wrap{
+  position:absolute;left:34px;top:301px;width:636px;height:171px;overflow:hidden;
+}
+.l-logo-wrap img{position:absolute;top:0;left:0;width:100%;height:100%;}
+.l-logo-text{
+  position:absolute;left:349px;top:510px;transform:translateX(-50%);
+  font-family:'Orbitron',sans-serif;font-weight:800;font-size:16px;
+  color:#fff;text-align:center;white-space:nowrap;
+}
+
+/* glass card */
+.l-card{
+  position:absolute;left:713px;top:82px;width:529px;height:667px;
+  backdrop-filter:blur(28px);background:rgba(255,255,255,.1);
+  border-radius:20px;
+  box-shadow:10px 11px 37.6px rgba(0,0,0,.25),
+             inset 0 0.9px 1.08px rgba(255,255,255,.87),
+             inset 0 0 2px rgba(255,255,255,.7),
+             inset 0 4px 16px rgba(255,255,255,.2),
+             inset 0 16px 32px rgba(255,255,255,.13);
+}
+.l-welcome{
+  position:absolute;left:739px;top:138px;transform:translateY(-50%);
+  font-family:'Inter',sans-serif;font-weight:700;font-size:36px;
+  color:#fff;white-space:nowrap;
+}
+.l-brand{
+  position:absolute;left:739px;top:214px;transform:translateY(-50%);
+  font-family:'Orbitron',sans-serif;font-weight:700;font-size:60px;
+  color:#ed7119;white-space:nowrap;
+}
+.l-field-wrap{position:absolute;width:465px;}
+.l-label{
+  font-family:'Poppins',sans-serif;font-weight:400;font-size:16px;
+  color:#fff;margin-bottom:4px;display:block;
+}
+.l-input{
+  width:465px;height:36px;
+  background:rgba(255,255,255,.8);
+  border:1px solid rgba(102,102,102,.35);border-radius:12px;
+  padding:0 12px;font-size:15px;color:#333;outline:none;
+  transition:box-shadow .15s;
+}
+.l-input:focus{box-shadow:0 0 0 2px #ed7119;}
+#fw-email{left:741px;top:258px;}
+#fw-pass {left:741px;top:331px;}
+
+.l-terms{
+  position:absolute;left:741px;top:416px;
+  font-family:'Poppins',sans-serif;font-size:16px;
+  color:#b5b5b5;line-height:1.4;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.l-terms input[type=checkbox]{
+  margin-top:3px;flex-shrink:0;
+  accent-color:#ed7119;width:16px;height:16px;cursor:pointer;
+}
+.l-terms a{color:#fff;text-decoration:underline;}
+
+.l-login-btn{
+  position:absolute;left:925px;top:489px;
+  width:97px;height:37px;
+  background:transparent;border:1px solid #ed7119;
+  border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Inter',sans-serif;font-weight:700;font-size:16px;
+  color:#ed7119;transition:background .15s;
+}
+.l-login-btn:hover{background:rgba(237,113,25,.12);}
+.l-login-arrow{font-size:14px;}
+
+.l-create-btn{
+  position:absolute;left:739px;top:551px;width:467px;height:48px;
+  background:#fff;border-radius:40px;border:none;cursor:pointer;
+  font-family:'Poppins',sans-serif;font-weight:500;font-size:22px;
+  color:#ed7119;transition:background .15s;
+}
+.l-create-btn:hover{background:#f5f5f5;}
+
+.l-divider{
+  position:absolute;left:741px;top:615px;width:465px;
+  display:flex;align-items:center;gap:23px;
+}
+.l-line{flex:1;height:2px;background:rgba(195,195,195,.25);}
+.l-or{
+  font-family:'Arial',sans-serif;font-style:italic;font-size:24px;
+  color:#fff;white-space:nowrap;
+}
+
+.l-google-btn{
+  position:absolute;left:750px;top:659px;width:467px;height:48px;
+  background:#fff;border:2px solid #ed7119;border-radius:32px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  font-family:'Arial',sans-serif;font-style:italic;font-size:24px;
+  color:#333;transition:background .15s;
+}
+.l-google-btn:hover{background:#fdf3ec;}
+.l-google-icon{width:24px;height:24px;flex-shrink:0;}
+
+/* ── PAGE TRANSITIONS ── */
+.view{animation:fadein .3s ease;}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+
+/* ── scroll for home page ── */
+html{scroll-behavior:smooth;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═══════ PAGE 1: SPLASH ═══════ -->
+<div id="view-splash" class="view active">
+  <div class="splash-logo">
+    <img src="https://www.figma.com/api/mcp/asset/3fc980e5-7755-4a37-8380-73d3290a42cf" alt="Mnemosyne Logo">
+  </div>
+  <!-- Explore button (entire row is clickable) -->
+  <button class="splash-btn" onclick="showPage('home')" style="position:absolute;left:554px;top:570px;">
+    <img src="https://www.figma.com/api/mcp/asset/09e3acc3-a5f2-4534-a5bb-4982dd05c1f9" alt="" style="width:22px;height:22px;flex-shrink:0;">
+    <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:24px;color:#fff;letter-spacing:-0.48px;">Explore</span>
+  </button>
+</div>
+
+<!-- ═══════ PAGE 2: HOME ═══════ -->
+<div id="view-home" class="view">
+  <!-- Logo top-left -->
+  <div class="h-logo-wrap">
+    <img src="https://www.figma.com/api/mcp/asset/4f11ae39-a440-4b3f-b48c-536970585e02" alt="">
+  </div>
+  <p class="h-logo-text">MNEMOSYNE</p>
+
+  <!-- Nav -->
+  <div class="npill" id="np-design">  <a href="#" onclick="return false">DESIGN</a></div>
+  <div class="npill" id="np-about">   <button onclick="return false">ABOUT</button></div>
+  <div class="npill" id="np-works">   <a href="#" onclick="return false">WORKS</a></div>
+  <div class="npill" id="np-community"><a href="#" onclick="return false">COMMUNITY</a></div>
+  <div class="npill" id="np-contact"> <a href="#" onclick="return false">CONTACT</a></div>
+  <div class="npill" id="np-signup">  <a href="#" onclick="showPage('login');return false">SIGN UP</a></div>
+
+  <!-- Hero frosted bg -->
+  <div class="h-hero-glass"></div>
+  <!-- Hero photo -->
+  <div class="h-hero-photo">
+    <img src="https://www.figma.com/api/mcp/asset/ae98f5b6-5734-46d0-8a4e-9f589ac0613e" alt="Elderly hands">
+  </div>
+  <!-- Hero text -->
+  <div class="h-title"><p>REFINE YOUR</p><p>NEW LIFE</p></div>
+  <p class="h-desc">As populations age, elderly increasingly face daily challenges that homes and products were never designed to accommodate. Many struggle not because of severe illness, but because ordinary environments fail to support their changing bodies and emotional needs. Mnemosyne is dedicated to improving this issue.</p>
+  <a href="#" class="h-cta" onclick="return false"><span>DISCOVER NOW</span></a>
+  <div class="h-dots">
+    <div class="dot active" onclick="activateDot(this)"></div>
+    <div class="dot" onclick="activateDot(this)"></div>
+    <div class="dot" onclick="activateDot(this)"></div>
+  </div>
+
+  <!-- About section -->
+  <div class="h-about-glass"></div>
+  <p class="h-about-lbl">ABOUT US</p>
+  <div class="h-about-body">
+    <p class="t1">RC5 – Mnemosyne Team</p>
+    <p class="t2">The Bartlett School of Architecture, UCL</p>
+    <p class="t3">Our research focuses on aging societies and the spatial challenges faced by elderly communities. As physical ability and daily routines change over time, conventional housing often fails to adapt to the evolving needs of its residents. We ask a fundamental question:</p>
+    <p class="t3">Can architecture behave like a product—capable of adapting, updating, and reconfiguring according to the user?</p>
+    <p class="t3">To address this, we developed the Mnemosyne System, a design framework that transforms architectural space into a modular, responsive living product. By integrating spatial modules with user-based data, the system can automatically generate and recombine living environments tailored to the changing physical conditions of elderly residents.</p>
+  </div>
+
+  <!-- Instagram section -->
+  <div class="h-insta-glass"></div>
+  <a href="https://www.instagram.com/ad_rc5_groupc" target="_blank" class="h-insta-icon">
+    <img src="https://www.figma.com/api/mcp/asset/d25d01b0-8dbc-4115-a915-04c52cdf9a08" alt="Instagram">
+  </a>
+  <a href="https://www.instagram.com/ad_rc5_groupc" target="_blank" class="h-insta-logo">
+    <img src="https://www.figma.com/api/mcp/asset/c555dbc2-8f26-44ef-9745-eee4d783fdb7" alt="Instagram">
+  </a>
+
+  <!-- Gallery -->
+  <div class="h-gallery">
+    <div class="gc" style="left:231px;top:0;width:422px;height:308px;">
+      <div class="gc-inner" style="transform:rotate(-12.63deg);">
+        <div class="gc-back"></div>
+        <div class="gc-front" style="background:#fff;"></div>
+        <p class="gc-lbl">GALLERY</p>
+      </div>
+    </div>
+    <div class="gc" style="left:677px;top:48px;">
+      <div class="gc-inner"><div class="gc-back"></div><div class="gc-front"></div><p class="gc-lbl">GALLERY</p></div>
+    </div>
+    <div class="gc" style="left:750px;top:90px;">
+      <div class="gc-inner"><div class="gc-back"></div><div class="gc-front" style="background:#ccc;"></div><p class="gc-lbl">GALLERY</p></div>
+    </div>
+    <div class="gc" style="left:852px;top:158px;">
+      <div class="gc-inner"><div class="gc-back"></div><div class="gc-front" style="background:#aaa7a7;"></div><p class="gc-lbl">GALLERY</p></div>
+    </div>
+    <div class="gc" style="left:940px;top:260px;">
+      <div class="gc-inner"><div class="gc-back"></div><div class="gc-front" style="background:#707070;"></div><p class="gc-lbl">GALLERY</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PAGE 3: LOGIN / REGISTER ═══════ -->
+<div id="view-login" class="view">
+  <!-- Large logo (left) -->
+  <div class="l-logo-wrap">
+    <img src="https://www.figma.com/api/mcp/asset/f36618ea-9583-49b9-aaa6-79d1638a3ecf" alt="Mnemosyne Logo">
+  </div>
+  <p class="l-logo-text">MNEMOSYNE</p>
+
+  <!-- Glass card (right) -->
+  <div class="l-card"></div>
+
+  <p class="l-welcome">Welcome to</p>
+  <p class="l-brand">Mnemosyne</p>
+
+  <!-- Email field -->
+  <div class="l-field-wrap" id="fw-email">
+    <label class="l-label">Email</label>
+    <input class="l-input" type="email" placeholder="">
+  </div>
+
+  <!-- Password field -->
+  <div class="l-field-wrap" id="fw-pass">
+    <label class="l-label">Password</label>
+    <input class="l-input" type="password" placeholder="">
+  </div>
+
+  <!-- Terms -->
+  <div class="l-terms">
+    <input type="checkbox" id="terms-check">
+    <label for="terms-check">
+      By creating an account, I agree to our <a href="#">Terms of use</a> and <a href="#">Privacy Policy</a>
+    </label>
+  </div>
+
+  <!-- LOGIN button -->
+  <button class="l-login-btn" onclick="showPage('home')">
+    LOGIN <span class="l-login-arrow">→</span>
+  </button>
+
+  <!-- Create account button -->
+  <button class="l-create-btn" onclick="showPage('home')">Create an account</button>
+
+  <!-- OR divider -->
+  <div class="l-divider">
+    <div class="l-line"></div>
+    <span class="l-or">OR</span>
+    <div class="l-line"></div>
+  </div>
+
+  <!-- Google login -->
+  <button class="l-google-btn" onclick="showPage('home')">
+    <img class="l-google-icon"
+      src="https://www.figma.com/api/mcp/asset/e44ef561-7e82-40d9-bb2a-595117596f43"
+      alt="Google">
+    Continue with Google
+  </button>
+</div>
+
+</div><!-- #app -->
+
+<script>
+// ── Page router ──
+function showPage(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const el = document.getElementById('view-' + name);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+// ── Dot indicator ──
+function activateDot(dot) {
+  dot.closest('.h-dots').querySelectorAll('.dot').forEach(d => d.classList.remove('active'));
+  dot.classList.add('active');
+}
+
+// ── Back-navigation via browser history ──
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const active = document.querySelector('.view.active');
+    if (active && active.id !== 'view-splash') showPage('splash');
+  }
+});
+</script>
+</body>
+</html>
